@@ -1,16 +1,17 @@
 ---
-import BlogLayout from "../layouts/BlogLayout.astro";
+import Layout from "../layouts/Layout.astro";
+import Link from "../components/Link.astro";
 import { URLS } from "../constants";
 ---
 
-<BlogLayout title="Music">
-  <h1>Projects</h1>
+<Layout title="Music">
+  <h1>Music</h1>
 
   <section>
-    <h2>Mel and the Dragon</h2>
+    <h2><Link href={URLS.melAndTheDragon} external>Mel and the Dragon</Link></h2>
     <p>
       This project started after I abandoned{" "}
-      <a href={URLS.tronicDisease} target="_blank">tronicDisease</a> in search of
+      <Link href={URLS.tronicDisease} external>tronicDisease</Link> in search of
       a new sound. A lot of the tracks came to me during the 2020 lockdown. By
       this time I was a full time software engineer and only able to work on
       music when I had downtime. As of 2026 this project is still going at a
@@ -21,7 +22,7 @@ import { URLS } from "../constants";
   </section>
 
   <section id="tronicDisease">
-    <h2>tronicDisease</h2>
+    <h2><Link href={URLS.tronicDisease} external>tronicDisease</Link></h2>
     <p>
       This project contains the first set of tracks that I ever released on the
       internet. As the name suggests, it has a very electronic sound to it that
@@ -31,4 +32,4 @@ import { URLS } from "../constants";
       when I came up with these tracks.
     </p>
   </section>
-</BlogLayout>
+</Layout>

@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
-import BlogLayout from "../../layouts/BlogLayout.astro";
+import Layout from "../../layouts/Layout.astro";
 import FormattedDate from "../../components/FormattedDate.astro";
 
 export async function getStaticPaths() {
@@ -12,30 +12,28 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BlogLayout title={post.data.title}>
-  <main>
-    <header>
-      <h1>{post.data.title}</h1>
-      <FormattedDate date={post.data.date} />
-    </header>
-    <hr />
-    <section class="content">
-      <Content />
-    </section>
-  </main>
-</BlogLayout>
+<Layout title={post.data.title}>
+  <header>
+    <h1>{post.data.title}</h1>
+    <FormattedDate date={post.data.date} />
+  </header>
+  <section class="content">
+    <Content />
+  </section>
+</Layout>
 
 <style>
   header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 1.5rem 0;
   }
 
-  .content {
-    font-size: large;
-    line-height: 25px;
-    letter-spacing: 0.5px;
+  /* h1 margins would sit inside the flex header; the header carries them */
+  header h1 {
+    margin: 0;
   }
 
   .content :global(img) {

@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import BlogLayout from "../../layouts/BlogLayout.astro";
+import Layout from "../../layouts/Layout.astro";
 import Link from "../../components/Link.astro";
 import { URLS } from "../../constants";
 
@@ -9,32 +9,30 @@ const posts = (await getCollection("blog")).sort(
 );
 ---
 
-<BlogLayout title="Melroy Noronha's Blogs">
+<Layout title="Blog">
+  <h1>Blog</h1>
   <ul>
     {
       posts.map((post) => (
         <li>
-          <Link class="post-link" href={`${URLS.blog}/${post.id}`}>
+          <Link href={`${URLS.blog}/${post.id}`}>
             {post.data.title}
           </Link>
         </li>
       ))
     }
   </ul>
-</BlogLayout>
+</Layout>
 
 <style>
-  ul,
-  li {
-    all: unset;
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
   li {
-    display: block;
-    margin: 5vh 0;
-  }
-
-  li :global(.post-link) {
+    margin: 1rem 0;
     font-size: x-large;
   }
 </style>
