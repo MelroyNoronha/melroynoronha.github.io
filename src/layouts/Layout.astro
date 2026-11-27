@@ -36,6 +36,11 @@ const description =
         // favicon matches the page colors (favicon-light.svg / favicon-dark.svg)
         const icon = document.querySelector('link[rel="icon"]');
         icon.href = icon.href.replace(/favicon-\w+/, `favicon-${theme}`);
+        // toggle label names the action; button is absent on the first, in-head run
+        const label = `Switch to ${theme === "dark" ? "light" : "dark"} theme`;
+        const button = document.querySelector(".toggle-button");
+        button?.setAttribute("aria-label", label);
+        button?.setAttribute("title", label);
       }
       applyTheme();
       // back/forward cache restores the page without rerunning this script

@@ -1,4 +1,4 @@
-<button class="toggle-button" aria-label="Toggle dark mode">
+<button class="toggle-button" aria-label="Switch theme">
   <!-- feather icons: sun shows in dark mode, moon in light mode -->
   <svg class="sun" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="5"></circle>
@@ -19,6 +19,8 @@
 <script>
   // defined by the inline theme script in Layout.astro
   declare function applyTheme(): void;
+
+  applyTheme(); // sets the button label now that the button exists
 
   document.querySelector(".toggle-button")!.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
