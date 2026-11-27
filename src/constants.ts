@@ -7,6 +7,7 @@ export const URLS = {
   github: "https://github.com/MelroyNoronha",
   home: `${BASE}/`,
   favicon: `${BASE}/favicon-light.svg`,
+  font: `${BASE}/fonts/glory-400.woff2`,
   blog: `${BASE}/blog`,
   music: `${BASE}/music`,
 };

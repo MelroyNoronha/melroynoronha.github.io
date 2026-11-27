@@ -20,12 +20,7 @@ const description =
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:type" content="website" />
     <link rel="icon" href={URLS.favicon} type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Glory:wght@400&display=swap"
-    />
+    <link rel="preload" href={URLS.font} as="font" type="font/woff2" crossorigin />
     <!-- runs before paint so the saved/system theme applies without a flash -->
     <script is:inline>
       function applyTheme() {
@@ -67,7 +62,9 @@ const description =
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
-    max-width: calc(65ch + 3rem); /* 65ch of text plus the side padding */
+    /* ~65 characters of text plus the side padding; em, not ch, so the
+       width doesn't change when the web font replaces the fallback */
+    max-width: calc(35em + 3rem);
     margin: 0 auto;
     padding: 1.5rem 1.5rem 0;
     box-sizing: border-box;

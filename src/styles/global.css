@@ -1,3 +1,28 @@
+/* self-hosted (SIL OFL), latin subset; preloaded in Layout.astro */
+@font-face {
+  font-family: "Glory";
+  src: url("/fonts/glory-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Arial resized to Glory's width and line metrics, so the swap to Glory doesn't shift layout */
+@font-face {
+  font-family: "Glory Fallback";
+  src: local("Arial"), local("Helvetica");
+  size-adjust: 87.77%;
+  ascent-override: 102.54%;
+  descent-override: 25.07%;
+  line-gap-override: 0%;
+}
+
+/* crossfade between pages instead of a blank repaint (Chrome, Edge, Safari) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 :root {
   --dark: #212a2e;
   --light: #fff;
@@ -18,9 +43,14 @@
   --link-color: #b4a8ff;
 }
 
+html {
+  /* reserve scrollbar space so the centered column doesn't jump between short and long pages */
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
-  font-family: "Glory", sans-serif;
+  font-family: "Glory", "Glory Fallback", sans-serif;
   font-size: 1.125rem;
   line-height: 1.6;
   color: var(--fg);
