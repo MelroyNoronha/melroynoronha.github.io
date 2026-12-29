@@ -1,7 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Link from "../components/Link.astro";
+import FormattedDate from "../components/FormattedDate.astro";
+import { getCollection } from "astro:content";
 import { URLS } from "../constants";
+
+const tracks = (await getCollection("tracks")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
 ---
 
 <Layout title="Music">
@@ -19,6 +25,18 @@ import { URLS } from "../constants";
       sound is a mix of hip hop, r&b and maybe a sprinkle of rock, also UK drill
       which I'm a sucker for.
     </p>
+    <ul>
+      {
+        tracks
+          .filter((track) => track.data.project === "Mel and the Dragon")
+          .map((track) => (
+            <li>
+              <Link href={track.data.url} external>{track.data.title}</Link>
+              <FormattedDate date={track.data.date} />
+            </li>
+          ))
+      }
+    </ul>
   </section>
 
   <section id="tronicDisease">
@@ -31,5 +49,33 @@ import { URLS } from "../constants";
       again. Sometimes I listen back to this and wonder what the hell I was on
       when I came up with these tracks.
     </p>
+    <ul>
+      {
+        tracks
+          .filter((track) => track.data.project === "tronicDisease")
+          .map((track) => (
+            <li>
+              <Link href={track.data.url} external>{track.data.title}</Link>
+              <FormattedDate date={track.data.date} />
+            </li>
+          ))
+      }
+    </ul>
   </section>
 </Layout>
+
+<style>
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin: 0.5rem 0;
+  }
+</style>
